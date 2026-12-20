@@ -1,0 +1,12 @@
+set version = "2.1.0"
+log "Booting MyDev v$version (arg1=$1)"
+
+if $1 == "stress"
+  repeat 3
+    log "Stress pulse #$LOOP_INDEX"
+    emit on_command {"pulse": $LOOP_INDEX}
+  end
+else
+  audit
+  emit on_command {"from": "hello.mydev", "arg": "$1"}
+end

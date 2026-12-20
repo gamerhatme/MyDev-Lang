@@ -1,0 +1,10 @@
+Package: mydev
+Version: 3.1.0
+Section: devel
+Priority: optional
+Architecture: arm64
+Maintainer: gamerhatme <gamerhatme@github.io>
+Depends: python3 (>= 3.10)
+Description: MyDev Core Runtime, Glycosys Mod Engine, and .mydev Scripting Language
+ Includes the standalone native aarch64 mydev runtime, dorisd IPC daemon,
+ sysra1n diagnostics, sandboxed Glycosys mod engine, and Python 3 SDK.

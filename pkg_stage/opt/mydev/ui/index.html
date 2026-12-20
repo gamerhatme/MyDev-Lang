@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MyDev - Asparagus Rendering Engine</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: rgba(16, 20, 30, 0.80);
+      color: #f0f4f8;
+      font-family: system-ui, -apple-system, sans-serif;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      -webkit-app-region: drag;
+      user-select: none;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+    .card {
+      background: rgba(30, 41, 59, 0.65);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #2563eb;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .badge.ok { background: #16a34a; }
+    .badge.warn { background: #d97706; }
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      -webkit-app-region: no-drag;
+    }
+    button {
+      background: rgba(59, 130, 246, 0.25);
+      color: #e2e8f0;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: monospace;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: rgba(59, 130, 246, 0.45); }
+    pre {
+      margin: 10px 0 0;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border-radius: 8px;
+      color: #a5f3fc;
+      font-size: 12px;
+      white-space: pre-wrap;
+      max-height: 110px;
+      overflow-y: auto;
+      -webkit-app-region: no-drag;
+    }
+  </style>
+</head>
+<body>
+  <h1>MyDev Runtime</h1>
+  <div class="sub">Asparagus Rendering Engine (Electron 45.5.0) &bull; miira1n / orpiped / dorisd / Glycosys</div>
+
+  <div class="card row">
+    <div>Active Render Backend: <span id="backend" class="badge">Loading...</span></div>
+    <div>sysra1n: <span id="sysra1n-status" class="badge">Checking...</span></div>
+  </div>
+
+  <div class="card" id="sandboxes">Checking sandbox flags...</div>
+
+  <div class="card">
+    <div class="row">
+      <div>Glycosys Mods: <span id="mod-list" class="badge">Loading...</span></div>
+      <div class="actions">
+        <button id="btn-reload">Reload Mods</button>
+        <button id="btn-emit">Emit on_command</button>
+      </div>
+    </div>
+    <pre id="mod-output">Waiting for dorisd socket...</pre>
+  </div>
+
+  <script>
+    const outEl = document.getElementById("mod-output");
+    const statusEl = document.getElementById("sysra1n-status");
+    const modListEl = document.getElementById("mod-list");
+
+    window.mydev.getRuntimeConfig().then((cfg) => {
+      document.getElementById("backend").textContent = cfg.backend;
+      document.getElementById("sandboxes").textContent =
+        `sysmiiSandbox: ${cfg.sysmiiSandbox} | miira1nSandbox: ${cfg.miira1nSandbox} | blockGpuSpawns (are1.3): ${cfg.blockGpuSpawns}`;
+    });
+
+    async function refreshAudit() {
+      try {
+        const res = await window.mydev.runAudit();
+        if (res.ok && res.audit) {
+          statusEl.textContent = res.audit.status;
+          statusEl.className = "badge " + (res.audit.status === "healthy" ? "ok" : "warn");
+          modListEl.textContent = res.audit.mods_loaded.join(", ") || "none";
+          outEl.textContent = JSON.stringify(res.audit, null, 2);
+        }
+      } catch (err) {
+        statusEl.textContent = "offline";
+        statusEl.className = "badge warn";
+        outEl.textContent = "dorisd IPC error: " + err.message;
+      }
+    }
+
+    document.getElementById("btn-reload").addEventListener("click", async () => {
+      const res = await window.mydev.reloadMods();
+      outEl.textContent = "Reloaded: " + JSON.stringify(res, null, 2);
+      refreshAudit();
+    });
+
+    document.getElementById("btn-emit").addEventListener("click", async () => {
+      const res = await window.mydev.emitEvent("on_command", { source: "mydev-ui", ts: Date.now() });
+      outEl.textContent = JSON.stringify(res, null, 2);
+    });
+
+    // Give dorisd 750ms after bootCoreDaemons() to bind /tmp/dorisd.sock
+    setTimeout(refreshAudit, 750);
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "mydev",
+  "version": "2.0.0",
+  "description": "MyDev Desktop Runtime powered by Asparagus Rendering Engine (are2.0 / are1.3)",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && electron --no-sandbox --no-zygote .",
+    "start:proot": "tsc && electron --no-sandbox --no-zygote . --disable-are2.0 --disable-sysmii-process-sandbox --disable-miira1n-are2.0-sandbox",
+    "start:software": "tsc && electron --no-sandbox --no-zygote . --enable-software-are1.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7"
+  }
+}

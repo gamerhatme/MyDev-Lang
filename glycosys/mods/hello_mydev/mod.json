@@ -1,0 +1,9 @@
+{
+  "id": "hello_mydev",
+  "name": "Hello MyDev Core",
+  "version": "0.1.0",
+  "entry": "entry.py",
+  "isolated": true,
+  "requires": [],
+  "permissions": ["sysra1n_diag"]
+}

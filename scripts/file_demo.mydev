@@ -1,0 +1,13 @@
+# scripts/file_demo.mydev — Native File I/O & JSON Persistence
+set path = "/tmp/mydev_notes.json"
+set data = {"project": "MyDev", "version": 3.1, "engine": "Glycosys"}
+
+write_file(path, json_stringify(data))
+append_file(path, "\n")
+
+if file_exists(path)
+  set raw = read_file(path)
+  log "Saved to disk: $raw"
+  set parsed = json_parse(raw)
+  log "Loaded engine name: " + parsed["engine"]
+end
