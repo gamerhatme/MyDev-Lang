@@ -12,7 +12,7 @@ jobs:
       - name: Install build tools
         run: |
           pip install pyinstaller
-          sudo apt-get update && sudo apt-get install -y ruby ruby-dev build-essential rpm zstd
+          sudo apt-get update && sudo apt-get install -y ruby ruby-dev build-essential rpm libarchive-tools zstd
           sudo gem install fpm
       - name: Build binary & packages
         run: |
