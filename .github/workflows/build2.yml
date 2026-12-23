@@ -1,0 +1,37 @@
+build-windows-amd64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+      - name: Build Windows .exe
+        run: |
+          pyinstaller --onefile --name mydev-windows-amd64 core/lang/interpreter.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mydev-windows-amd64
+          path: dist/mydev-windows-amd64.exe
+
+  build-macos-arm64:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PyInstaller
+        run: pip install pyinstaller 
+      - name: Build macOS .dmg
+        run: |
+          pyinstaller --onefile --name mydev core/lang/interpreter.py
+          mkdir -p dmg_stage dist_mac
+          cp dist/mydev dmg_stage/mydev
+          chmod +x dmg_stage/mydev
+          hdiutil create -volname "MyDev 3.1.0" -srcfolder dmg_stage -ov -format UDZO dist_mac/mydev-macos-arm64.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mydev-macos-arm64
+          path: dist_mac/mydev-macos-arm64.dmg
