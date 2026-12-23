@@ -135,3 +135,7 @@ MacOS:
 
 Download the .zip with the dmg, open the disk image, then move the mydev binary into /usr/local/bin, then bypass Apple's Gatekeeper Quarantine by running sudo xattr -dr com.apple.quarantine /usr/local/bin/mydev, then run mydev --help. If it works, eject the disk image in Finder, then run mydev, and see if it works.
 
+Linux (rpm, pkg.tar.zst) aarch64:
+
+Download the RAW file from the build folder in Code, and install it.
+
