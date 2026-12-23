@@ -1,37 +1,5 @@
-name: Build Linux Packages (amd64)
+name: Build Multi-OS Releases
 on: [push]
-
-jobs:
-  build-amd64:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install build tools
-        run: |
-          pip install pyinstaller
-          sudo apt-get update && sudo apt-get install -y ruby ruby-dev build-essential rpm libarchive-tools zstd
-          sudo gem install fpm
-      - name: Build binary & packages
-        run: |
-          pyinstaller --onefile --name mydev core/lang/interpreter.py
-          mkdir -p pkg_stage/usr/local/bin pkg_stage/opt/mydev
-          cp dist/mydev pkg_stage/usr/local/bin/mydev
-          cp -r scripts daemons pkg_stage/opt/mydev/
-          mkdir -p dist_pkgs
-          fpm -s dir -t deb -n mydev -v 3.1.0 -a amd64 -C pkg_stage -p dist_pkgs/ usr opt
-          fpm -s dir -t rpm -n mydev -v 3.1.0 -a x86_64 -C pkg_stage -p dist_pkgs/ usr opt
-          fpm -s dir -t pacman -n mydev -v 3.1.0 -a x86_64 -C pkg_stage -p dist_pkgs/ usr opt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mydev-amd64-packages
-          path: dist_pkgs/*
-
-  name: Build Multi-OS Releases
-on: [push]
-
 jobs:
   build-linux-amd64:
     runs-on: ubuntu-latest
