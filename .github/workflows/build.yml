@@ -46,7 +46,7 @@ jobs:
           path: dist/mydev-windows-amd64.exe
 
   build-macos-arm64:
-    runs-on: macos-latest
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
