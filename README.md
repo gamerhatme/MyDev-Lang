@@ -116,3 +116,29 @@ mydev --status
 mydev --reload
 mydev --stop
 Use code with caution.
+
+I have only published this for Linux, but I will publish it for Windows and Mac soon. Here is how to install MyDev:
+
+Aarch64 Linux (Proot, Termux, Android):
+
+1. For debian based distros, download the .deb from Releases. All other distros (except Alpine), go into build and download the RAW file (not the page) for the distro you are on.
+
+2. Install the file
+
+3. Run mydev --quiet hello.mydev, mydev --quiet file_demo.mydev, and mydev --quiet math_demo.mydev
+
+x86_64 linux (amd64):
+
+1. Sign in with your Github account
+
+2. Click on More, then Actions
+
+3. Click on the one with "Update build.yml to include libarchive-tools"
+
+4. Go to Artifacts and download the .zip
+
+5. Extract it
+
+6. Install the file that you need (includes all files)
+
+7. Run the same commands in the Aarch64 section
