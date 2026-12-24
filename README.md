@@ -139,3 +139,8 @@ Linux (rpm, pkg.tar.zst) aarch64:
 
 Download the RAW file from the build folder in Code, and install it.
 
+
+Link to Github Pages:
+
+https://gamerhatme.github.io/MyDev-Lang
+
