@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gamerhatme.github.io/MyDev-Lang/sitemap.xml
